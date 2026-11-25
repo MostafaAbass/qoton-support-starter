@@ -1,0 +1,21 @@
+sku,name_ar,name_en,category,price_egp,sizes,colors,material,notes
+QT-TS-01,تيشيرت قطن بيزك,Basic cotton T-shirt,tshirt,450,"S,M,L,XL,XXL","أبيض,أسود,كحلي,زيتي",100% cotton,
+QT-TS-02,تيشيرت أوفر سايز,Oversized T-shirt,tshirt,520,"M,L,XL","أسود,بيج,رمادي",100% cotton,oversized: order your usual size
+QT-TS-03,تيشيرت بولو,Polo shirt,tshirt,650,"S,M,L,XL","أبيض,كحلي,نبيتي",95% cotton 5% elastane,
+QT-TS-04,تيشيرت رياضي,Sports T-shirt,tshirt,480,"S,M,L,XL,XXL","أسود,أزرق",60% cotton 40% polyester,
+QT-SH-01,قميص كتان,Linen shirt,shirt,890,"M,L,XL","أبيض,سماوي,بيج",55% linen 45% cotton,
+QT-SH-02,قميص أكسفورد,Oxford shirt,shirt,950,"S,M,L,XL,XXL","أبيض,سماوي",100% cotton,
+QT-HD-01,هودي قطن,Cotton hoodie,hoodie,1150,"S,M,L,XL,XXL","أسود,رمادي,كحلي,زيتي",80% cotton 20% polyester,
+QT-HD-02,هودي بسوستة,Zip hoodie,hoodie,1250,"M,L,XL","أسود,رمادي",80% cotton 20% polyester,
+QT-SW-01,سويتشيرت,Sweatshirt,sweatshirt,980,"S,M,L,XL","بيج,أسود,نبيتي",80% cotton 20% polyester,
+QT-PN-01,بنطلون جينز,Jeans,pants,1100,"30,32,34,36,38","أزرق فاتح,أزرق غامق,أسود",98% cotton 2% elastane,
+QT-PN-02,بنطلون شينو,Chino pants,pants,990,"30,32,34,36","بيج,كحلي,زيتي",97% cotton 3% elastane,
+QT-PN-03,سويت بانتس,Sweatpants,pants,750,"S,M,L,XL","أسود,رمادي",80% cotton 20% polyester,
+QT-DR-01,فستان قطن,Cotton dress,dress,1200,"S,M,L","أسود,زيتي,وردي",100% cotton,
+QT-DR-02,فستان كتان,Linen dress,dress,1350,"S,M,L,XL","بيج,أبيض",55% linen 45% cotton,
+QT-KD-01,طقم أطفال,Kids set,kids,600,"2Y,4Y,6Y,8Y,10Y","أزرق,وردي,أصفر",100% cotton,
+QT-KD-02,تيشيرت أطفال,Kids T-shirt,kids,320,"2Y,4Y,6Y,8Y,10Y","أبيض,أزرق,وردي",100% cotton,
+QT-UN-01,بوكسر قطن (3 قطع),Cotton boxers (3-pack),underwear,400,"S,M,L,XL",مشكل,95% cotton 5% elastane,final sale: not returnable
+QT-SK-01,شراب قطن (5 أزواج),Cotton socks (5 pairs),socks,250,One size,مشكل,80% cotton,final sale: not returnable
+QT-AC-01,كاب,Cap,accessories,300,One size,"أسود,بيج,كحلي",100% cotton,
+QT-SL-01,تيشيرت تخفيضات,Sale T-shirt (last season),tshirt,250,"M,L","رمادي,أخضر",100% cotton,"sale item: final sale, exchange for size only"

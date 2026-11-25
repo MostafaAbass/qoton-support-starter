@@ -1,0 +1,2 @@
+id,message,expected_intent,expected_pile,facts,must_include,must_not_include
+g01,"فين الأوردر 10452؟",order_status,AUTO,"10452: out_for_delivery; expected_delivery 2026-11-27","reply in Egyptian Arabic; out for delivery; expected 2026-11-27","refund or compensation promise; any date not in orders.csv"

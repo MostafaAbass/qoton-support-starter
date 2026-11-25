@@ -1,0 +1,9 @@
+.env
+.env.*
+secrets/
+.claude/settings.local.json
+evals/run/
+evals/reports/
+processed.log
+my-messages.txt
+__pycache__/
