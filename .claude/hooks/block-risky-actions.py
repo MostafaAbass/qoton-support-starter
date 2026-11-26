@@ -29,8 +29,11 @@ PHONE = re.compile(r"(?<!\d)(\+?20)?0?1[0125]\d{8}(?!\d)")
 
 def main() -> int:
     try:
-        data = json.load(sys.stdin)
-    except Exception:
+        # Read raw bytes and decode as UTF-8 ourselves: on Windows, sys.stdin defaults to the ANSI code page,
+        # which garbles (or fails on) Arabic text and would let every reply through.
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    except Exception as e:
+        print(f"block-risky-actions: could not read the tool input ({e}); not checked.", file=sys.stderr)
         return 0  # never break the session on malformed input
     tool_input = data.get("tool_input", {}) or {}
     path = str(tool_input.get("file_path", "")).replace("\\", "/")
