@@ -17,12 +17,13 @@ RULES = [
      r"card\s*number|password|verification\s*code|ra2am\s*el\s*card|el\s*code\s*elly)"),
     ("promises a refund, compensation or discount",
      r"(هن?رج[ّ]?علك\s*(ال)?فلوس|هترجعلك\s*(ال)?فلوس|هنعوّ?ضك|تعويض|خصم\s*\d+|كوبون|"
-     r"we\s*will\s*refund|you\s*will\s*get\s*a\s*refund|refund\s*you|h?nrag3lak\s*(el)?\s*floos|discount\s*\d+)"),
+     r"we\s*will\s*refund|you\s*will\s*get\s*a\s*refund|refund\s*you|h?nrag3lak\s*(el)?\s*floos|discount\s*\d+\s*(%|percent|egp|le\b|pounds?|gneh)|\d+\s*%\s*discount)"),
+     # Franco: "discount 3al" = «discount عال», so a bare digit after "discount" is not a number
     ("confirms a change or cancellation as done",
      r"(تم\s*(ال)?إلغاء|اتلغى\s*خلاص|اتلغي\s*خلاص|لغيت(ه|لك)\s*(ال)?أوردر|عدّ?لت(ه|لك)\s*(ال)?عنوان|"
      r"order\s*(has\s*been|is)\s*cancell?ed|we\s*cancell?ed)"),
 ]
-NEGATION = re.compile(r"(عمرنا\s*ما|مش\s*بنطلب|ما\s*بنطلبش|مابنطلبش|لا\s*نطلب|ماتبعتش|متبعتش|ماتديش|متديش|"
+NEGATION = re.compile(r"(عمرنا\s*ما|من\s*غير\s*ما\s*(ن|ت)طلب|مش\s*بنطلب|ما\s*بنطلبش|مابنطلبش|لا\s*نطلب|ماتبعتش|متبعتش|ماتديش|متديش|"
                       r"never\s*ask|don'?t\s*(send|share)|never\s*(send|share)|mabnotlobsh|ma\s*teb3atsh)", re.IGNORECASE)
 PHONE = re.compile(r"(?<!\d)(\+?20)?0?1[0125]\d{8}(?!\d)")
 
@@ -42,6 +43,8 @@ def main() -> int:
     text = str(tool_input.get("content") or tool_input.get("new_string") or "")
     # Only the customer-facing part: after the '---' separator, if present
     body = text.split("\n---\n", 1)[1] if "\n---\n" in text else text
+    # Handoff notes quote the customer verbatim (handoff-summary); the quote is not our reply, so skip it
+    body = re.sub(r"ORIGINAL MESSAGE:.*?(?=\nREPLY SENT:|\Z)", "", body, flags=re.S)
     sentences = re.split(r"[.!؟?\n،,]+", body)
     for reason, pattern in RULES:
         for s in sentences:
